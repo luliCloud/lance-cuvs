@@ -74,7 +74,7 @@ impl RmmShared {
     fn enable(bytes: usize) -> Result<Arc<Self>> {
         let start = std::time::Instant::now();
         check_cuvs(
-            unsafe { cuvs_sys::cuvsRMMPinnedHostPoolEnable(bytes) },
+            unsafe { cuvs_sys::cuvsRMMPinnedHostPoolEnable(bytes, bytes) },
             "enable the cuVS RMM pinned host pool",
         )?;
         let range = probe_range(bytes);
